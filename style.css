@@ -348,3 +348,55 @@ html:has(.image-viewer[open]) {
   color: #244f82;
   font-size: .78em;
 }
+
+.source-section h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.screenshot-grid {
+  align-items: start;
+}
+
+.site-image {
+  position: relative;
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+.image-viewer-frame {
+  position: relative;
+}
+
+.image-status {
+  display: none;
+}
+
+[data-image-state="loading"] > img,
+[data-image-state="error"] > img {
+  visibility: hidden;
+}
+
+[data-image-state="loading"] > .image-status,
+[data-image-state="error"] > .image-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: .25rem;
+  border-radius: .35rem;
+  background: #edf1f6;
+  color: #34445b;
+  font: 500 .85rem/1.3 system-ui, sans-serif;
+  text-align: center;
+}
+
+.image-viewer-frame[data-image-state] > .image-status {
+  background: var(--background);
+  color: var(--accent);
+}
+
+.source-document + .source-document {
+  margin-block-start: 1.5rem;
+}

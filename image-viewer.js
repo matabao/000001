@@ -27,8 +27,8 @@ function updateZoom() {
   zoomIn.disabled = zoomStep === zoomLevels.length - 1;
 }
 
-document.querySelector('.source-document').addEventListener('click', event => {
-  const link = event.target.closest('.source-section a');
+document.querySelector('main').addEventListener('click', event => {
+  const link = event.target.closest('.source-document .source-section a');
   if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   if (typeof viewer.showModal !== 'function') return;
 
@@ -38,7 +38,9 @@ document.querySelector('.source-document').addEventListener('click', event => {
   const thumbnail = link.querySelector('img');
   image.width = Number(thumbnail.getAttribute('width'));
   image.height = Number(thumbnail.getAttribute('height'));
+  image.alt = thumbnail.alt;
   image.src = link.href;
+  updateImageState(image);
   viewer.showModal();
   updateZoom();
   viewport.scrollLeft = 0;
