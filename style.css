@@ -1,10 +1,13 @@
 :root {
-  color-scheme: dark;
-  --background: #101827;
-  --text: #eff5ff;
-  --secondary: #b7c7dc;
-  --accent: #9bcaff;
-  --border: #3b506c;
+  color-scheme: light;
+  --background: #f3f8fe;
+  --surface: #fff;
+  --text: #0d2849;
+  --accent: #005fae;
+  --stripe: #0074cf;
+  --ice: #d8edff;
+  --red: #d51827;
+  --border: #c4d8ed;
   font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   background: var(--background);
   color: var(--text);
@@ -13,8 +16,6 @@
 body {
   margin: 0;
   min-block-size: 100vh;
-  background: radial-gradient(ellipse at 88% 0, #1c3756 0%, transparent 58%) no-repeat;
-  background-size: 100% 36rem;
 }
 
 :focus-visible {
@@ -35,25 +36,41 @@ main {
   max-inline-size: 48rem;
 }
 
+.home h1 {
+  margin: 0 0 .9rem;
+  padding: clamp(1.35rem, 5vw, 2.65rem);
+  background:
+    linear-gradient(136deg, transparent 68%, var(--red) 68% 69.5%, transparent 69.5%),
+    linear-gradient(136deg, var(--surface) 62%, var(--ice) 62% 72%, var(--stripe) 72%);
+  font-size: clamp(3.4rem, 10vw, 6.1rem);
+  line-height: 1.04;
+  font-weight: 900;
+}
+
 .entry-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: .75rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: .5rem;
 }
 
 .entry-list a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .75rem;
-  padding: clamp(1rem, 4vw, 1.6rem);
+  gap: .65rem;
+  min-block-size: 3.3rem;
+  padding: .4rem .75rem;
   border: 1px solid var(--border);
-  border-radius: .55rem;
-  background: #162338;
+  border-top: 3px solid var(--stripe);
+  background: var(--surface);
   color: var(--text);
-  font-size: clamp(1.125rem, 3vw, 1.5rem);
-  font-weight: 650;
+  font-size: clamp(.95rem, 2.2vw, 1.125rem);
+  font-weight: 700;
   text-decoration: none;
+}
+
+@media (max-width: 34rem) {
+  .entry-list { grid-template-columns: 1fr; }
 }
 
 .entry-list a:hover {
@@ -63,6 +80,23 @@ main {
 
 .entry-list a span {
   color: var(--accent);
+}
+
+.entry-list .entry-external {
+  grid-column: 1 / -1;
+  border-color: #a7cfb6;
+  border-top-color: #23804f;
+  background: #e9f7ee;
+  color: #155c38;
+}
+
+.entry-list .entry-external:hover {
+  border-color: #23804f;
+  background: #daf1e3;
+}
+
+.entry-list .entry-external span {
+  color: inherit;
 }
 
 .return-home,
@@ -75,7 +109,7 @@ main {
   padding-inline: .8rem;
   border: 1px solid var(--border);
   border-radius: .55rem;
-  background: #162338;
+  background: var(--surface);
   color: var(--accent);
   font-size: .875rem;
   text-decoration: none;
@@ -107,6 +141,7 @@ h1 {
 .subpage {
   max-inline-size: 44rem;
   padding-top: clamp(.75rem, 3vw, 1.5rem);
+  border-top: 4px solid var(--stripe);
   padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
 }
 
@@ -128,7 +163,7 @@ h1 {
   padding-inline: .85rem;
   border: 1px solid var(--border);
   border-radius: .55rem;
-  background: #162338;
+  background: var(--surface);
   color: var(--accent);
   text-decoration: none;
 }
@@ -139,12 +174,13 @@ h1 {
 
 .source-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: .85rem;
   margin-block-start: 1.5rem;
   padding: clamp(.75rem, 4vw, 1.45rem);
   border-radius: .55rem;
-  background: #fff;
-  color: #172236;
+  background: var(--surface);
+  color: var(--text);
   line-height: 1.8;
   scroll-margin-block-start: 1rem;
 }
@@ -177,6 +213,9 @@ h1 {
 .source-mark {
   inline-size: 106px;
   margin-block-start: 1rem;
+  padding: .25rem;
+  border-radius: .25rem;
+  background: #254565;
 }
 
 html:has(.image-viewer[open]) {
@@ -214,7 +253,7 @@ html:has(.image-viewer[open]) {
   padding-inline: .85rem;
   border: 1px solid var(--border);
   border-radius: .55rem;
-  background: #162338;
+  background: var(--surface);
   color: var(--accent);
   font: inherit;
   cursor: pointer;
@@ -263,8 +302,8 @@ html:has(.image-viewer[open]) {
   padding: .85rem clamp(.9rem, 3vw, 1.2rem);
   border: 1px solid var(--border);
   border-radius: .55rem;
-  background: #fff;
-  color: #172236;
+  background: var(--surface);
+  color: var(--text);
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
